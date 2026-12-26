@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+test-results/
+playwright-report/
