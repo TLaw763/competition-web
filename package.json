@@ -1,0 +1,30 @@
+{
+  "name": "enigmic-competition-tools",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "pnpm --filter @enigmic/lint lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "e2e": "pnpm --filter @enigmic/competition-e2e e2e",
+    "e2e:restyled": "pnpm build && export COMPETITION_WEB_DIST_DIR=.next-restyled NEXT_PUBLIC_ENIGMIC_UI_THEME=v1 && pnpm --filter @enigmic/competition-web build && pnpm --filter @enigmic/competition-web exec env -u COMPETITION_WEB_DIST_DIR next typegen && pnpm e2e restyle.spec player-times --workers=1",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.23",
+      "@enigmic-co/ui": "file:vendor/enigmic-co-ui-0.8.0.tgz"
+    }
+  }
+}

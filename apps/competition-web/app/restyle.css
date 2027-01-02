@@ -1,0 +1,135 @@
+/*
+ * The restyle's own styles (docs/restyle.md), for what has no `v1:` class:
+ * shared look of tables, panels, fields, page titles and dialogs. Everything is
+ * inside the switch's selector (lib/restyle.test.ts checks it), and unlayered,
+ * so that it wins over a page's own utilities.
+ */
+:root[data-enigmic-theme="v1"] {
+  /* A focused control isn't left under the sticky header. */
+  scroll-padding-top: calc(var(--eg-header) + 1rem);
+
+  & :focus-visible {
+    outline: var(--eg-focus-width) solid var(--ring);
+    outline-offset: var(--eg-focus-offset);
+  }
+
+  /* The header is taller: the sticky filter bar starts below it and passes
+     under its menu (as Enigmic Cards). */
+  & header:has(nav[aria-label="Primary"]) {
+    z-index: 55;
+  }
+
+  & .enigmic-browse-ribbon {
+    --enigmic-sticky-offset: var(--eg-header);
+  }
+
+  /* Page titles, as @enigmic-co/ui's PageHeader. Long names wrap. The product
+     lettering keeps its own weight. */
+  & main h1:not(.enigmic-display) {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+
+    @media (width >= 40rem) {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Panels: v1Panel of @enigmic-co/ui/v1. The panels are class strings in the
+     pages, so its utilities are applied here (lib/restyle.test.ts compares). */
+  & main .rounded-xl.bg-card {
+    @apply v1:rounded-eg-panel v1:shadow-eg-surface;
+  }
+
+  /* Tables, as Card Admin (D-090). */
+  & main table {
+    font-variant-numeric: tabular-nums;
+
+    & thead th {
+      color: var(--muted-foreground);
+      font-size: 0.6875rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    & tbody tr {
+      transition: background-color var(--eg-hover) var(--eg-ease);
+    }
+
+    @media (hover: hover) {
+      & tbody tr:hover {
+        background-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      }
+    }
+  }
+
+  /* Fields. Text areas keep the height their rows give them. */
+  &
+    :is(main, dialog)
+    :is(
+      input:not([type="checkbox"], [type="radio"]),
+      select:not(.enigmic-sort-control-select),
+      textarea
+    ) {
+    border-color: var(--input);
+    border-radius: var(--radius);
+    background-color: var(--card);
+    color: var(--foreground);
+  }
+
+  &
+    :is(main, dialog)
+    :is(
+      input:not([type="checkbox"], [type="radio"]),
+      select:not(.enigmic-sort-control-select)
+    ) {
+    min-height: var(--eg-control);
+  }
+
+  /* Dialogs: confirm-dialog.tsx and the board's "Run it again". */
+  &:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Their radius, border and shadow are v1Floating, on the elements. */
+  & dialog.confirm-dialog {
+    background: var(--eg-dialog);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+
+  & dialog.confirm-dialog::backdrop {
+    backdrop-filter: blur(var(--eg-scrim-blur));
+  }
+
+  & dialog.confirm-dialog[open] {
+    animation: restyle-dialog var(--eg-open) var(--eg-ease-open);
+  }
+}
+
+/* The light hover tint is too light in the dark: the red loss count fell to
+   3.95:1. Tinted from the page instead, which keeps 4.5:1. */
+:root[data-enigmic-theme="v1"][data-color-mode="dark"] main table {
+  @media (hover: hover) {
+    & tbody tr:hover {
+      background-color: color-mix(in srgb, var(--accent) 30%, var(--background));
+    }
+  }
+}
+
+/* Muted text doesn't reach 4.5:1 on the dark muted and dialog surfaces (both
+   #383838): as the shared dark menus, these use the foreground colour. */
+:root[data-enigmic-theme="v1"][data-color-mode="dark"]
+  :is(.bg-muted, dialog.confirm-dialog) {
+  --muted-foreground: var(--foreground);
+}
+
+@keyframes restyle-dialog {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.turbo/
+dist/
+.next/
+.next-restyled/
+coverage/
+*.log
+.DS_Store
+.cursor/
+.env
+.env.*
+!.env.example
+!.env*.example
+*.tsbuildinfo
+.vercel
+test-results/
+playwright-report/
